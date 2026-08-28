@@ -121,6 +121,17 @@ function impGrupIpucu() {
 const IMP_KAMPANYA_SUTUN = ["campaign name", "adset name", "ad name", "form name", "kampanya", "reklam", "form adi"];
 
 function impKampanyaTani() {
+  // 0) Dosya zaten satır-satır bir "Ürün grubu" sütunuyla ayrılmışsa (2+ farklı
+  //    değer), tek tip kampanya damgası UYGULANMAZ — her lead kendi cevabına göre
+  //    (Dondurulmuş Meyve/Sebze/Deniz Ürünleri/Bakliyat) sınıflanır.
+  const gs = IMP_ESLES.group;
+  if (gs != null && IMP_SATIR.length) {
+    const kumeler = new Set();
+    IMP_SATIR.forEach(s => { const g = impGrupEsle(s[gs]); if (g) kumeler.add(g); });
+    if (kumeler.size >= 2)
+      return { grup: "__dosya", gerekce: "dosyada satır-satır ürün grubu sütunu var (" + [...kumeler].join(", ") + ")" };
+  }
+
   // 1) Kampanya / reklam / form adı sütunları
   for (let i = 0; i < IMP_BASLIK.length; i++) {
     const bas = impNorm(IMP_BASLIK[i]);
@@ -405,11 +416,15 @@ function impSatirdanLead(satir) {
   const tel = impTelefonNorm(al("phone"));
   const urunler = impUrunEsle(al("products"));
 
-  // Grup sırası: dosyaya damgalanan hizmet > dosyadaki grup sütunu > ürün cevabı.
-  // Sonuncusu, kampanya adı tanınmayan karışık dosyalarda Çin taleplerinin
-  // "Belirtilmemiş" düşmesini engeller.
-  const grup = impSabitGrupVar() ? IMP_SABIT_GRUP
-             : (impGrupEsle(al("group")) || impGrupEsle(urunler.join(" ")));
+  // Grup sırası: SATIRDAKİ "Ürün grubu" cevabı > dosyaya damgalanan hizmet > ürün cevabı.
+  // Dondurulmuş gıda formunda her satırda "Hangi ürün grubunu ithal etmek istiyorsunuz?"
+  // cevabı bulunur (Dondurulmuş Meyve / Sebze / Deniz Ürünleri / Bakliyat). Bu cevap,
+  // kampanya adından gelen tek tip damgayı EZER; böylece dosya meyve/sebze/deniz/bakliyat
+  // diye doğru ayrışır. Satırda grup cevabı yoksa (Çin/Ambalaj gibi tek hizmetli
+  // dosyalar) damga, o da yoksa ürün cevabı kullanılır.
+  const satirGrup = impGrupEsle(al("group"));
+  const grup = satirGrup
+             || (impSabitGrupVar() ? IMP_SABIT_GRUP : impGrupEsle(urunler.join(" ")));
 
   const cinPaidHam = al("cinPaid");
 
