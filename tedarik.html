@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Tedarik &amp; RFQ Paneli — Klüp Dış Ticaret</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css?v=51" />
+
+  <style>
+  /* Panel kabuğu. admin.html kendi stilini iç <style>'da tutuyor; bu sayfa
+     da aynı yolu izliyor ki oradaki yarım kalan çalışmaya dokunmayalım.
+     İkisi sabitlenince ortak css/panel.css'e çıkarılabilir. */
+  body { background: var(--bg); }
+  .gate { max-width: 420px; margin: 12vh auto; padding: 0 20px; }
+  .admin { max-width: 1180px; margin: 0 auto; padding: 18px 16px 60px; }
+
+  .topbar { display: flex; justify-content: space-between; align-items: flex-start;
+            gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .topbar h1 { margin: 0; font-size: clamp(19px, 3vw, 26px); }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+           padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+  .panel h3 { margin: 0 0 12px; font-size: 16px; }
+  .panel h3 .muted { font-weight: 400; font-size: 13px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+         border: 1px solid var(--orange); background: var(--orange); color: #fff;
+         border-radius: 10px; padding: 9px 14px; font: inherit; font-weight: 600;
+         cursor: pointer; line-height: 1.2; }
+  .btn:hover { background: var(--orange-dark); border-color: var(--orange-dark); }
+  .btn--ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn--ghost:hover { background: #f3f5f9; border-color: #cfd5e0; }
+  .btn--danger { background: #d33; border-color: #d33; }
+  .btn--danger:hover { background: #b52a2a; border-color: #b52a2a; }
+  .btn--sm { padding: 6px 10px; font-size: 13px; border-radius: 8px; }
+
+  .text-input, select, textarea {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px;
+    font: inherit; color: var(--ink); background: #fff; }
+  textarea { resize: vertical; line-height: 1.5; }
+  .text-input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--orange); outline-offset: 1px; border-color: var(--orange); }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .field-label { display: block; font-size: 12.5px; font-weight: 600;
+                 color: var(--muted); margin: 0 0 4px; }
+  .span2 { grid-column: 1 / -1; }
+
+  .layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+  /* Grid hücresi varsayılanda min-width:auto olduğu için geniş teklif tablosu
+     hücreyi zorla genişletip sayfayı yatay kaydırıyordu. min-width:0 ile
+     taşma .table-wrap içinde kalıyor. */
+  .layout > * { min-width: 0; }
+
+  /* --- kart listesi --- */
+  .kart-liste { display: flex; flex-direction: column; gap: 8px; max-height: 62vh; overflow-y: auto; }
+  .kart-item { text-align: left; width: 100%; border: 1px solid var(--line); background: #fff;
+               border-radius: 10px; padding: 10px 12px; cursor: pointer; font: inherit; }
+  .kart-item:hover { border-color: var(--orange); }
+  .kart-item[aria-current="true"] { border-color: var(--orange); background: var(--orange-soft); }
+  .kart-item b { display: block; font-size: 14px; }
+  .kart-item small { color: var(--muted); font-size: 12px; }
+
+  /* --- rozetler --- */
+  .rozet { display: inline-block; padding: 2px 9px; border-radius: 999px;
+           font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .rz-bekliyor { background: #fff3e0; color: #a35b00; }
+  .rz-onayli   { background: #e6f6ed; color: #14724a; }
+  .rz-elendi   { background: #f1f2f5; color: #6e7780; }
+  .rz-uygun    { background: #e6f6ed; color: #14724a; }
+  .rz-yedek    { background: #eaf2fd; color: #1b5fb0; }
+
+  /* --- tablolar --- */
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left;
+           vertical-align: top; white-space: nowrap; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .4px;
+       color: var(--muted); background: #fafbfd; position: sticky; top: 0; }
+  tbody tr:hover { background: #fafbfd; }
+  td.wrap { white-space: normal; min-width: 180px; }
+  .en-ucuz { background: #e6f6ed !important; font-weight: 700; }
+
+  .empty { color: var(--muted); font-size: 14px; padding: 14px 0; }
+  .note-box { background: var(--ice); border: 1px solid #dbe7f2; border-radius: 12px;
+              padding: 12px 14px; font-size: 13.5px; margin-bottom: 16px; }
+  .note-box code { background: #fff; padding: 1px 5px; border-radius: 4px; }
+  .hata { background: #fdecec; border-color: #f5c2c2; color: #8c2020; }
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .form-err { color: #b3261e; font-size: 13px; }
+  .kur-kutu { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13px; }
+  .kur-kutu input { width: 90px; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .kart-liste { max-height: none; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+  </style>
+</head>
+<body>
+
+  <!-- Giriş kapısı (admin.html ile aynı Supabase hesabı) -->
+  <div class="gate" id="gate">
+    <div class="panel">
+      <h2 style="margin:0 0 6px">🌍 Tedarik &amp; RFQ Paneli</h2>
+      <p class="muted" style="margin:0 0 14px">Supabase hesabınızla giriş yapın.</p>
+      <label class="field-label" for="email">E-posta</label>
+      <input id="email" class="text-input" type="email" autocomplete="username" />
+      <div style="height:10px"></div>
+      <label class="field-label" for="pw">Şifre</label>
+      <input id="pw" class="text-input" type="password" autocomplete="current-password" />
+      <div style="height:14px"></div>
+      <button class="btn" id="loginBtn" style="width:100%">Giriş</button>
+      <p id="pwErr" class="form-err" hidden></p>
+    </div>
+  </div>
+
+  <!-- Panel -->
+  <div class="admin" id="admin" hidden>
+    <div class="topbar">
+      <div>
+        <h1>🌍 Tedarik &amp; RFQ Paneli</h1>
+        <p class="muted" style="margin:2px 0 0">
+          Lead → ürün kartı → tedarikçi → RFQ → teklif karşılaştırma
+        </p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a href="admin.html" class="btn btn--ghost btn--sm">← Lead paneli</a>
+        <button class="btn btn--ghost btn--sm" id="logoutBtn">Çıkış</button>
+      </div>
+    </div>
+
+    <div class="note-box" id="durumNotu" hidden></div>
+
+    <div class="layout">
+      <!-- SOL: ürün kartları -->
+      <div class="panel">
+        <h3>Ürün kartları</h3>
+        <div class="toolbar">
+          <button class="btn btn--sm" id="yeniKartBtn">+ Yeni kart</button>
+          <button class="btn btn--sm btn--ghost" id="leaddenBtn">Lead'den aç</button>
+        </div>
+        <div class="kart-liste" id="kartListe"></div>
+      </div>
+
+      <!-- SAĞ: seçili kartın detayı -->
+      <div id="detay" hidden>
+
+        <!-- 1) ÜRÜN BİLGİLERİ -->
+        <div class="panel">
+          <h3>1 · Ürün bilgileri</h3>
+          <div class="grid2">
+            <div>
+              <label class="field-label" for="f_urun">Ürün adı (TR)</label>
+              <input id="f_urun" class="text-input" />
+            </div>
+            <div>
+              <label class="field-label" for="f_urun_en">Ürün adı (EN) — RFQ'da kullanılır</label>
+              <input id="f_urun_en" class="text-input" placeholder="Frozen Strawberry" />
+            </div>
+            <div>
+              <label class="field-label" for="f_kategori">Kategori</label>
+              <select id="f_kategori">
+                <option>Meyve</option><option>Sebze</option>
+                <option>Deniz ürünleri</option><option>Bakliyat</option><option>Diğer</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="f_miktar">Talep edilen miktar</label>
+              <input id="f_miktar" class="text-input" placeholder="20 ton / ay" />
+            </div>
+            <div>
+              <label class="field-label" for="f_ambalaj">Ambalaj beklentisi</label>
+              <input id="f_ambalaj" class="text-input" placeholder="10 kg karton, IQF" />
+            </div>
+            <div>
+              <label class="field-label" for="f_pazar">Hedef pazar / teslim ülkesi</label>
+              <input id="f_pazar" class="text-input" placeholder="Türkiye — Mersin Limanı" />
+            </div>
+            <div>
+              <label class="field-label" for="f_sertifika">Sertifika ihtiyacı</label>
+              <input id="f_sertifika" class="text-input" placeholder="ISO 22000, HACCP, sağlık sertifikası" />
+            </div>
+            <div>
+              <label class="field-label" for="f_zincir">Soğuk zincir / kalite notu</label>
+              <input id="f_zincir" class="text-input" placeholder="-18 °C kesintisiz" />
+            </div>
+            <div>
+              <label class="field-label" for="f_teslim">Teslim zamanı</label>
+              <input id="f_teslim" class="text-input" placeholder="6 hafta içinde" />
+            </div>
+            <div>
+              <label class="field-label" for="f_durum">Durum</label>
+              <select id="f_durum"></select>
+            </div>
+            <div class="span2">
+              <label class="field-label" for="f_aciklama">Teknik açıklama</label>
+              <textarea id="f_aciklama" rows="3" placeholder="Grade A, kalibre 25/35 mm, şekersiz…"></textarea>
+            </div>
+            <div class="span2">
+              <label class="field-label" for="f_not">Admin notu (RFQ'ya girmez)</label>
+              <textarea id="f_not" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="toolbar" style="margin:14px 0 0">
+            <button class="btn" id="kartKaydet">Kaydet</button>
+            <span id="kaydedildi" class="muted" hidden>✓ kaydedildi</span>
+            <button class="btn btn--ghost btn--sm" id="kartSil" style="margin-left:auto">Kartı sil</button>
+          </div>
+        </div>
+
+        <!-- 2) TEDARİKÇİLER -->
+        <div class="panel">
+          <h3>2 · Tedarikçiler
+            <span class="muted">— onaylamadan mail gönderilmez</span></h3>
+          <div class="table-wrap">
+            <table id="tedTablo"></table>
+          </div>
+          <details style="margin-top:12px">
+            <summary style="cursor:pointer;font-weight:600;font-size:14px">+ Tedarikçi ekle</summary>
+            <div class="grid3" style="margin-top:12px">
+              <div><label class="field-label" for="t_firma">Firma *</label>
+                   <input id="t_firma" class="text-input" /></div>
+              <div><label class="field-label" for="t_ulke">Ülke</label>
+                   <input id="t_ulke" class="text-input" /></div>
+              <div><label class="field-label" for="t_email">E-posta</label>
+                   <input id="t_email" class="text-input" type="email" /></div>
+              <div><label class="field-label" for="t_web">Web sitesi</label>
+                   <input id="t_web" class="text-input" /></div>
+              <div><label class="field-label" for="t_tel">Telefon</label>
+                   <input id="t_tel" class="text-input" /></div>
+              <div><label class="field-label" for="t_tip">Tip</label>
+                   <select id="t_tip">
+                     <option>Bilinmiyor</option><option>Üretici</option><option>Trader</option>
+                   </select></div>
+              <div><label class="field-label" for="t_guven">Güven (1–5)</label>
+                   <input id="t_guven" class="text-input" type="number" min="1" max="5" /></div>
+              <div><label class="field-label" for="t_kaynak">Kaynak (link/not)</label>
+                   <input id="t_kaynak" class="text-input" /></div>
+              <div><label class="field-label" for="t_not">Not</label>
+                   <input id="t_not" class="text-input" /></div>
+            </div>
+            <div class="toolbar" style="margin:12px 0 0">
+              <button class="btn btn--sm" id="tedEkle">Ekle</button>
+              <span id="tedHata" class="form-err" hidden></span>
+            </div>
+          </details>
+        </div>
+
+        <!-- 3) RFQ MAİLİ -->
+        <div class="panel">
+          <h3>3 · RFQ maili <span class="muted">— profesyonel İngilizce, göndermeden önce düzenleyin</span></h3>
+          <div class="toolbar">
+            <button class="btn btn--sm" id="rfqUret">Metni oluştur</button>
+            <button class="btn btn--sm btn--ghost" id="rfqKopyala">📋 Kopyala</button>
+            <button class="btn btn--sm btn--ghost" id="rfqMail">✉️ Onaylı firmalara aç</button>
+          </div>
+          <label class="field-label" for="rfqKonu">Konu</label>
+          <input id="rfqKonu" class="text-input" />
+          <div style="height:10px"></div>
+          <label class="field-label" for="rfqMetin">Mail metni</label>
+          <textarea id="rfqMetin" rows="20"></textarea>
+          <p class="muted" style="font-size:12.5px;margin:8px 0 0">
+            Şu an gönderim sizin mail programınızdan yapılıyor. Panelin doğrudan
+            göndermesi ve AI'ın metni yazması Supabase Edge Functions kurulunca eklenecek.
+          </p>
+        </div>
+
+        <!-- 4) TEKLİF KARŞILAŞTIRMA -->
+        <div class="panel">
+          <h3>4 · Gelen teklifler</h3>
+          <div class="kur-kutu">
+            <span class="muted">Karşılaştırma para birimi: <b>USD</b> ·</span>
+            <label for="kurEur">1 EUR =</label>
+            <input id="kurEur" class="text-input" type="number" step="0.01" /> USD
+            <label for="kurTry">1 USD =</label>
+            <input id="kurTry" class="text-input" type="number" step="0.01" /> TRY
+            <button class="btn btn--sm btn--ghost" id="kurKaydet">Kurları kaydet</button>
+          </div>
+          <div class="table-wrap" style="margin-top:12px">
+            <table id="teklifTablo"></table>
+          </div>
+        </div>
+
+        <!-- 5) RAPOR -->
+        <div class="panel">
+          <h3>5 · Müşteri raporu</h3>
+          <div class="toolbar">
+            <button class="btn btn--sm" id="raporUret">Rapor oluştur</button>
+            <button class="btn btn--sm btn--ghost" id="raporKopyala">📋 Kopyala</button>
+          </div>
+          <textarea id="raporMetin" rows="14"></textarea>
+        </div>
+
+      </div>
+
+      <div id="bosDetay" class="panel">
+        <p class="empty">Soldan bir ürün kartı seçin ya da yeni kart açın.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lead seçme penceresi -->
+  <div class="overlay" id="leadOverlay" hidden
+       style="position:fixed;inset:0;background:rgba(15,20,30,.55);z-index:50;
+              display:flex;align-items:center;justify-content:center;padding:20px">
+    <div class="panel" style="max-width:760px;width:100%;max-height:80vh;overflow:auto;margin:0">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Lead'den ürün kartı aç</h3>
+        <button class="btn btn--ghost btn--sm" id="leadKapat">✕</button>
+      </div>
+      <p class="muted" style="font-size:13px">
+        Lead'in ürün grubu ve miktarı karta aktarılır; kalan alanları siz doldurursunuz.
+      </p>
+      <div class="table-wrap"><table id="leadTablo"></table></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js?v=20"></script>
+  <script src="js/supabase.js?v=29"></script>
+  <script src="js/tedarik.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dondurulmuş Gıda İthalatı — Ön Teklif Al</title>
+  <meta name="description" content="Dondurulmuş meyve, sebze, deniz ürünleri ve bakliyat ithalatı için hızlı ön teklif. Toptan tedarik, kalite kontrol, soğuk zincir, zamanında teslimat." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍓</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css?v=51" />
+  <!-- Görsel artık ilk ekranın tamamı değil, yalnızca ürün kartlarının fotoğrafı.
+       Başlık metni hemen çizildiği için en yüksek öncelik gerekmiyor. -->
+  <link rel="preload" as="image" href="assets/anasayfa.webp?v=1" type="image/webp" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+</head>
+<body>
+
+  <!-- ===================== ANA SAYFA ===================== -->
+  <header class="lp" id="hero">
+
+    <div class="lp-top">
+      <div class="lp-top__in">
+        <!-- Şirketin kendi logosu (klupdisticaret.com). Firma adını zaten
+             içerdiği için ayrıca yazıyla tekrarlanmıyor. -->
+        <img class="lp-top__logo" src="assets/logo.png?v=1"
+             width="246" height="80" alt="Klüp Dış Ticaret Limited Şirketi" />
+        <!-- Şirketin kendi "27 Yıllık Tecrübe" arması (klupdisticaret.com).
+             Kaynak 1163x1091 / 1,17 MB idi; 171x160 WebP'ye indirildi. -->
+        <img class="lp-top__badge" src="assets/27yil.webp?v=1"
+             width="171" height="160" alt="27 yıllık tecrübe" />
+      </div>
+    </div>
+
+    <div class="lp-hero">
+      <h1>Dondurulmuş meyve, sebze, deniz ürünleri ve bakliyat için <em>ön teklif alın</em></h1>
+      <p class="lp-hero__lead">
+        Ürün çeşidinizi, miktarınızı ve bütçenizi girin. Sistem talebinizi uygun gruba
+        ayırsın ve ön teklif sürecini başlatsın.
+      </p>
+
+      <h2 class="lp-hero__kicker">Teklifiniz 2 dakikada hazır</h2>
+      <p class="lp-hero__note">Birkaç soru — ürün, miktar, bütçe. Gerisini biz hallediyoruz.</p>
+
+      <button class="lp-cta" id="startBtn" type="button">
+        <span class="lp-cta__chev" aria-hidden="true">»</span>
+        Hemen Teklif Al
+      </button>
+      <p class="lp-safe">🔒 GÜVENLİ TALEP — BİLGİLERİNİZ GİZLİDİR.</p>
+    </div>
+
+    <ul class="lp-cats">
+      <li class="lp-cat lp-cat--meyve">
+        <span class="lp-cat__label">MEYVE</span>
+        <div class="lp-cat__pic" role="img" aria-label="Dondurulmuş çilek, böğürtlen, ahududu ve yaban mersini"></div>
+      </li>
+      <li class="lp-cat lp-cat--sebze">
+        <span class="lp-cat__label">SEBZE</span>
+        <div class="lp-cat__pic" role="img" aria-label="Dondurulmuş bezelye, taze fasulye, mısır ve ıspanak"></div>
+      </li>
+      <li class="lp-cat lp-cat--deniz">
+        <span class="lp-cat__label">DENİZ ÜRÜNLERİ</span>
+        <div class="lp-cat__pic" role="img" aria-label="Dondurulmuş karides, somon ve beyaz balık filetosu"></div>
+      </li>
+      <li class="lp-cat lp-cat--bakliyat">
+        <span class="lp-cat__label">BAKLİYAT</span>
+        <div class="lp-cat__pic" role="img" aria-label="Nohut, fasulye ve kırmızı mercimek"></div>
+      </li>
+    </ul>
+
+    <ul class="lp-trust">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F26A1B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5 4 5.6v5.6c0 4.7 3.3 8.6 8 10.3 4.7-1.7 8-5.6 8-10.3V5.6z"/>
+          <path d="m8.6 11.8 2.3 2.3 4.5-4.5"/>
+        </svg>
+        Güvenilir tedarik
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#F26A1B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="9" r="6"/>
+          <path d="m8.4 14.2-1.6 7 5.2-2.8 5.2 2.8-1.6-7"/>
+          <path d="m12 6.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2L8.8 8.5l2.2-.3z" fill="#F26A1B" stroke="none"/>
+        </svg>
+        Kalite kontrolden geçirilmiş
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#101a2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 16.5V7.5h11v9"/>
+          <path d="M13 10.5h4.2l2.8 3.2v2.8H13z"/>
+          <circle cx="7" cy="17.5" r="1.9"/>
+          <circle cx="16.5" cy="17.5" r="1.9"/>
+          <path d="M1 10h3M0 13h4" stroke="#F26A1B"/>
+        </svg>
+        Zamanında teslimat
+      </li>
+    </ul>
+
+    <ul class="lp-badges">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#101a2e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 2v20M3.4 7l17.2 10M20.6 7 3.4 17"/>
+          <path d="M12 5.6 9.6 3.4M12 5.6l2.4-2.2M12 18.4l-2.4 2.2M12 18.4l2.4 2.2"/>
+        </svg>
+        <span>−18&nbsp;°C soğuk zincir</span>
+      </li>
+    </ul>
+
+  </header>
+
+  <!-- Erken tıklama yakalayıcı: funnel.js yüklenmeden basılırsa tıklama kaybolmasın -->
+  <script>
+    (function () {
+      var btn = document.getElementById("startBtn");
+      var pending = false;
+      btn.addEventListener("click", function () { pending = true; });
+      document.addEventListener("DOMContentLoaded", function () {
+        if (pending) btn.click();   // asıl işleyici artık bağlı, tıklamayı tekrarla
+      });
+    })();
+  </script>
+
+  <!-- ===================== FUNNEL ===================== -->
+  <main class="funnel" id="funnel" hidden>
+    <div class="funnel__bar">
+      <div class="funnel__progress" id="progress"></div>
+    </div>
+    <div class="funnel__stepwrap">
+      <div class="funnel__stepinfo">
+        <span id="stepCounter">Adım 1</span>
+        <button class="link-back" id="backBtn" hidden>← Geri</button>
+      </div>
+      <div id="stepContent"><!-- adımlar JS ile basılır --></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="muted">Bu site bir ön teklif aracıdır. Nihai fiyatlar görüşme sonrası netleşir.</p>
+    <p>© <span id="year"></span> Klüp Dış Ticaret — Dondurulmuş Gıda İthalatı (Meyve, Sebze, Deniz Ürünleri, Bakliyat)</p>
+  </footer>
+
+  <!-- Supabase (merkezi lead kaydı için) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Uygulama dosyaları (defer: sıra korunur, sayfa çizimini bloklamaz) -->
+  <script defer src="js/config.js?v=24"></script>
+  <script defer src="js/pixel.js?v=1"></script>
+  <script defer src="js/supabase.js?v=29"></script>
+  <script defer src="js/track.js?v=3"></script>
+  <script defer src="js/products.js?v=27"></script>
+  <script defer src="js/scoring.js?v=35"></script>
+  <script defer src="js/proposal.js?v=21"></script>
+  <script defer src="js/funnel.js?v=44"></script>
+</body>
+</html>
