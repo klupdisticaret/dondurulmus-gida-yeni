@@ -106,15 +106,15 @@ const GROUP_FILTERS = [
   { key: "sebze",    label: "🥦 Dondurulmuş Sebze" },
   { key: "deniz",    label: "🐟 Dondurulmuş Deniz Ürünleri" },
   { key: "bakliyat", label: "🥜 Bakliyat" },
-  { key: "hepsi",    label: "📦 Ambalaj 1" },   // etikette "Ambalaj 1"; veri anahtarı "hepsi" olarak korunuyor
-  { key: "cin",      label: "🏮 Çin'den Ürün Getirme" },  // ayrı hizmet (dondurulmuş gıda değil)
-  { key: "ambalaj",  label: "📦 Ambalaj Sarf Malzemeleri" },  // ayrı hizmet; 3 bilgi sorusu + bütçeye göre sınıflandırma VAR
-  { key: "nalburiye", label: "🔧 Çin'den Nalburiye ve İnşaat Hırdavatı" },  // ayrı hizmet; bütçe + 2 bilgi sorusu, bütçeye göre sınıflandırma VAR
-  { key: "yok",      label: "Belirtilmemiş" },   // sayısı 0 ise gizlenir
+  { key: "hepsi",    label: "🧺 Karışık / Birden Fazla Grup" },  // funnel'de "Hepsi" seçen müşteri
+  { key: "cin",      label: "🏮 Çin'den Ürün Getirme" },
+  // Bu panel yalnız dondurulmuş gıda + Çin'den ürün getirme leadleriyle ilgilenir.
+  // Ambalaj Sarf Malzemeleri, Çin'den Nalburiye/Hırdavat ve "Belirtilmemiş" (yok)
+  // grupları filtre satırından kaldırıldı.
 ];
 // Tabloda ve grup sütununda gösterilecek kısa etiketler
 // (Not: 🫘 ❔ 🇨🇳 Windows 10 emoji fontunda yok, kutu olarak çıkıyor — kullanmıyoruz.)
-const GROUP_SHORT = { meyve:"🍓 Meyve", sebze:"🥦 Sebze", deniz:"🐟 Deniz", bakliyat:"🥜 Bakliyat", hepsi:"📦 Ambalaj 1", cin:"🏮 Çin", ambalaj:"📦 Ambalaj", nalburiye:"🔧 Nalburiye" };
+const GROUP_SHORT = { meyve:"🍓 Meyve", sebze:"🥦 Sebze", deniz:"🐟 Deniz", bakliyat:"🥜 Bakliyat", hepsi:"🧺 Karışık", cin:"🏮 Çin", ambalaj:"📦 Ambalaj", nalburiye:"🔧 Nalburiye" };
 
 /* Ambalaj Sarf Malzemeleri hizmetinin 3 sorusu. Sıra sabit: kartta, tabloda ve
    içe aktarma eşleştirmesinde hep bu sırayla gösterilir. */
